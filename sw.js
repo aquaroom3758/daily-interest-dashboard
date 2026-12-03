@@ -1,5 +1,5 @@
 /* 오늘의 관심사 대시보드 - 오프라인 캐시 서비스 워커 */
-const CACHE = "interest-dashboard-v4";
+const CACHE = "interest-dashboard-v5";
 const ASSETS = [
   "./",
   "./index.html",

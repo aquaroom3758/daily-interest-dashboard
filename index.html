@@ -330,6 +330,102 @@
     cursor: pointer;
     font-family: inherit;
   }
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 30px 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    padding: 2px 4px;
+  }
+  .search-clear.show { display: block; }
+  .filter-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .filter-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .card-top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dday-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #fff1e6;
+    color: #d95c00;
+  }
+  .dday-badge.urgent {
+    background: #ffe8ec;
+    color: #d91b42;
+  }
+  @media (prefers-color-scheme: dark) {
+    .dday-badge { background: #3a2414; color: #ff9d57; }
+    .dday-badge.urgent { background: #3d1620; color: #ff6b8b; }
+  }
+  .fav-btn {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px;
+    color: var(--sub);
+  }
+  .fav-btn.active { color: #f59e0b; }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    color: var(--sub);
+    font-size: 13.5px;
+  }
 </style>
 </head>
 <body>
@@ -372,6 +468,15 @@
         <button class="tab" data-cat="job">💼 구인공고</button>
         <button class="tab" data-cat="deal">🛍️ 할인상품</button>
         <button class="tab" data-cat="trend">🔥 트렌드·이슈</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="search-input" class="search-input" placeholder="키워드 검색 (예: 클로드, 다둥이, 할인...)" oninput="onSearchInput(this.value)">
+          <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="검색어 지우기">✕</button>
+        </div>
+        <button type="button" id="fav-filter-btn" class="filter-chip" onclick="toggleFavOnly()">⭐ 찜한 것 (<span id="fav-count">0</span>)</button>
+        <button type="button" id="dday-filter-btn" class="filter-chip" onclick="toggleDdayOnly()">⏰ 마감 임박 (<span id="dday-count">0</span>)</button>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -660,6 +765,9 @@ const ITEMS = [
 ];
 
 let activeCat = sessionStorage.getItem("active_cat") || "all";
+let searchQuery = "";
+let favOnly = false;
+let ddayOnly = false;
 
 function isChecked(id) {
   return localStorage.getItem("chk_" + id) === "1";
@@ -669,6 +777,58 @@ function toggleCheck(id) {
   const next = isChecked(id) ? "0" : "1";
   localStorage.setItem("chk_" + id, next);
   render();
+}
+
+function isFav(id) {
+  return localStorage.getItem("fav_" + id) === "1";
+}
+
+function toggleFav(id) {
+  const next = isFav(id) ? "0" : "1";
+  localStorage.setItem("fav_" + id, next);
+  showToast(next === "1" ? "⭐ 찜 목록에 추가했어요" : "찜을 해제했어요");
+  render();
+}
+
+function toggleFavOnly() {
+  favOnly = !favOnly;
+  render();
+}
+
+function toggleDdayOnly() {
+  ddayOnly = !ddayOnly;
+  render();
+}
+
+function onSearchInput(val) {
+  searchQuery = (val || "").trim();
+  document.getElementById("search-clear").classList.toggle("show", searchQuery.length > 0);
+  render();
+}
+
+function clearSearch() {
+  searchQuery = "";
+  const input = document.getElementById("search-input");
+  if (input) input.value = "";
+  document.getElementById("search-clear").classList.remove("show");
+  render();
+}
+
+function getDeadlineDays(dateStr) {
+  if (!dateStr) return null;
+  if (!dateStr.includes("~") && !dateStr.includes("마감")) return null;
+  const m = dateStr.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+  if (!m) return null;
+  const month = parseInt(m[1], 10);
+  const day = parseInt(m[2], 10);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let year = now.getFullYear();
+  if (now.getMonth() >= 10 && month <= 2) year += 1;
+  const target = new Date(year, month - 1, day);
+  const diff = Math.round((target - today) / 86400000);
+  if (diff < 0 || diff > 14) return null;
+  return diff;
 }
 
 function setCat(cat) {
@@ -712,37 +872,85 @@ function copyText(text, toastMsg) {
   }
 }
 
-function copyLink(url) {
-  copyText(url, "링크를 복사했어요");
+function copyItemLink(id) {
+  const item = ITEMS.find(x => x.id === id);
+  if (item) copyText(item.url, "링크를 복사했어요");
+}
+
+function askPickle(id) {
+  const item = ITEMS.find(x => x.id === id);
+  if (!item) return;
+  const promptText = `[관심사 대시보드] "${item.title}" — 이거 자세히 알아보고 신청/활용 방법 알려 줘 (${item.url})`;
+  copyText(promptText, "피클에 시킬 문구를 복사했어요!");
 }
 
 function render() {
   const grid = document.getElementById("grid");
-  const filtered = activeCat === "all" ? ITEMS : ITEMS.filter(x => x.cat === activeCat);
-  grid.innerHTML = filtered.map(item => {
-    const done = isChecked(item.id);
-    return `
-      <div class="card ${done ? "done" : ""}">
-        <div>
-          <div class="card-top">
-            <span class="badge ${item.cat}">${item.catLabel}</span>
-            <span class="date-tag">${item.date}</span>
+  const q = searchQuery.toLowerCase();
+
+  let list = ITEMS.map((item, idx) => ({
+    item,
+    idx,
+    fav: isFav(item.id),
+    done: isChecked(item.id),
+    dday: getDeadlineDays(item.date)
+  }));
+
+  if (activeCat !== "all") list = list.filter(x => x.item.cat === activeCat);
+  if (favOnly) list = list.filter(x => x.fav);
+  if (ddayOnly) list = list.filter(x => x.dday !== null && x.dday <= 7);
+  if (q) {
+    list = list.filter(x =>
+      (x.item.title + " " + x.item.desc + " " + x.item.catLabel + " " + x.item.date).toLowerCase().includes(q)
+    );
+  }
+
+  // 마감 임박(7일 이내, 미확인) 우선 정렬
+  list.sort((a, b) => {
+    const aUrg = a.dday !== null && !a.done ? a.dday : 999;
+    const bUrg = b.dday !== null && !b.done ? b.dday : 999;
+    if (aUrg !== bUrg) return aUrg - bUrg;
+    return a.idx - b.idx;
+  });
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state">조건에 맞는 항목이 없어요. 검색어나 필터를 풀어 보세요.</div>`;
+  } else {
+    grid.innerHTML = list.map(({ item, fav, done, dday }) => {
+      let ddayHtml = "";
+      if (dday !== null) {
+        const label = dday === 0 ? "오늘 마감" : `D-${dday}`;
+        const urgentCls = dday <= 3 ? "urgent" : "";
+        ddayHtml = `<span class="dday-badge ${urgentCls}">${label}</span>`;
+      }
+      return `
+        <div class="card ${done ? "done" : ""}">
+          <div>
+            <div class="card-top">
+              <span class="badge ${item.cat}">${item.catLabel}</span>
+              <div class="card-top-right">
+                ${ddayHtml}
+                <span class="date-tag">${item.date}</span>
+                <button type="button" class="fav-btn ${fav ? "active" : ""}" onclick="toggleFav('${item.id}')" title="찜하기">${fav ? "★" : "☆"}</button>
+              </div>
+            </div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
           </div>
-          <div class="card-title">${item.title}</div>
-          <div class="card-desc">${item.desc}</div>
-        </div>
-        <div class="card-actions">
-          <div class="btn-group">
-            <a class="action-btn" href="${item.url}" target="_blank" rel="noopener">원문 보기</a>
-            <button class="action-btn primary" onclick="copyLink('${item.url}')">링크 복사</button>
+          <div class="card-actions">
+            <div class="btn-group">
+              <a class="action-btn" href="${item.url}" target="_blank" rel="noopener">원문 보기</a>
+              <button class="action-btn" onclick="copyItemLink('${item.id}')">링크 복사</button>
+              <button class="action-btn primary" onclick="askPickle('${item.id}')">피클에 시키기</button>
+            </div>
+            <button class="check-btn ${done ? "checked" : ""}" onclick="toggleCheck('${item.id}')">
+              ${done ? "✓ 확인함" : "확인"}
+            </button>
           </div>
-          <button class="check-btn ${done ? "checked" : ""}" onclick="toggleCheck('${item.id}')">
-            ${done ? "✓ 확인함" : "확인"}
-          </button>
         </div>
-      </div>
-    `;
-  }).join("");
+      `;
+    }).join("");
+  }
 
   document.querySelectorAll(".tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.cat === activeCat);
@@ -754,6 +962,16 @@ function render() {
 
   const checkedCount = ITEMS.filter(x => isChecked(x.id)).length;
   document.getElementById("counter").textContent = `총 ${ITEMS.length}건 · ${checkedCount}건 확인`;
+
+  const favTotal = ITEMS.filter(x => isFav(x.id)).length;
+  const ddayTotal = ITEMS.filter(x => {
+    const d = getDeadlineDays(x.date);
+    return d !== null && d <= 7;
+  }).length;
+  document.getElementById("fav-count").textContent = favTotal;
+  document.getElementById("dday-count").textContent = ddayTotal;
+  document.getElementById("fav-filter-btn").classList.toggle("active", favOnly);
+  document.getElementById("dday-filter-btn").classList.toggle("active", ddayOnly);
 
   ["pickle", "welfare", "ai", "job", "deal", "trend"].forEach(cat => {
     const remain = ITEMS.filter(x => x.cat === cat && !isChecked(x.id)).length;

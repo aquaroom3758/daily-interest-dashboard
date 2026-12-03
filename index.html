@@ -433,7 +433,7 @@
   <header>
     <div class="title-box">
       <h1>📰 오늘의 관심사 대시보드</h1>
-      <div class="subtitle"><span id="today">오늘</span> · 방 안의 물건을 눌러 관심사를 골라 보세요</div>
+      <div class="subtitle"><span id="today">오늘</span> 오후 갱신 · 방 안의 물건을 눌러 관심사를 골라 보세요</div>
     </div>
     <div class="header-actions">
       <button class="refresh-btn" onclick="forceRefresh()">🔄 새로고침</button>
@@ -446,12 +446,12 @@
     <section class="room-panel">
       <div class="room-stage">
         <img src="room.png" alt="아이소메트릭 관심사 서재" width="1254" height="1254">
-        <button class="hotspot" data-cat="pickle" style="left:13%; top:60%;">🥒 활용팁 <span class="cnt" id="cnt-pickle">4</span></button>
-        <button class="hotspot" data-cat="welfare" style="left:24%; top:38%;">🌱 복지 <span class="cnt" id="cnt-welfare">3</span></button>
-        <button class="hotspot" data-cat="ai" style="left:58%; top:45%;">🤖 AI·할인 <span class="cnt" id="cnt-ai">8</span></button>
-        <button class="hotspot" data-cat="job" style="left:60%; top:68%;">💼 구인공고 <span class="cnt" id="cnt-job">3</span></button>
-        <button class="hotspot" data-cat="deal" style="left:72%; top:80%;">🛍️ 할인상품 <span class="cnt" id="cnt-deal">3</span></button>
-        <button class="hotspot" data-cat="trend" style="left:80%; top:38%;">🔥 트렌드 <span class="cnt" id="cnt-trend">3</span></button>
+        <button class="hotspot" data-cat="pickle" style="left:13%; top:60%;">🥒 활용팁 <span class="cnt" id="cnt-pickle">6</span></button>
+        <button class="hotspot" data-cat="welfare" style="left:24%; top:38%;">🌱 복지 <span class="cnt" id="cnt-welfare">6</span></button>
+        <button class="hotspot" data-cat="ai" style="left:58%; top:45%;">🤖 AI·할인 <span class="cnt" id="cnt-ai">11</span></button>
+        <button class="hotspot" data-cat="job" style="left:60%; top:68%;">💼 구인공고 <span class="cnt" id="cnt-job">5</span></button>
+        <button class="hotspot" data-cat="deal" style="left:72%; top:80%;">🛍️ 할인상품 <span class="cnt" id="cnt-deal">5</span></button>
+        <button class="hotspot" data-cat="trend" style="left:80%; top:38%">🔥 트렌드 <span class="cnt" id="cnt-trend">9</span></button>
       </div>
       <div class="room-hint">
         <span id="room-status">전체 관심사 보는 중</span>
@@ -502,265 +502,382 @@ const CAT_NAMES = {
 
 const ITEMS = [
   {
-    id: "p-20261203-1",
+    id: "p-20261203b1",
     cat: "pickle",
-    catLabel: "🥒 활용팁·업데이트",
-    date: "~12/9 이벤트",
-    title: "AI 비서 최신 업데이트: 맞춤 미니앱 & 사용량 1.5배 연장",
-    desc: "원하는 대시보드나 가계부 같은 미니앱을 직접 만들어 공유할 수 있고, 12월 9일까지 사용량 1.5배 및 티켓 할인이 연장됐어요.",
-    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+    catLabel: "🥒 피클·플랫폼",
+    date: "12/3 속보",
+    title: "네이버, 피클 계정 로그인 연동 제한 — 통신3사 이어 확대",
+    desc: "네이버가 어젯밤부터 피클을 통한 네이버 계정 로그인을 막았어요. 피클은 '네이버 서비스에 연결할 수 없다'고 안내 중이고, 네이버는 보안·안전성을 보고 허용 여부를 검토한다고 밝혔어요.",
+    url: "https://www.hankyung.com/article/202612036904i"
   },
   {
-    id: "p-20261203-2",
+    id: "p-20261203b2",
     cat: "pickle",
-    catLabel: "🥒 활용팁·커뮤니티",
-    date: "커뮤니티",
-    title: "유저 활용 꿀팁: 가족 가계부 미니앱 · 서류 작성 · 예약",
-    desc: "AI 에이전트 사용자 카페(멤버 700명대)에 가족 공유 가계부, 단어장, 서류 작성 등 다양한 활용 후기가 올라오고 있어요.",
-    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+    catLabel: "🥒 피클·플랫폼",
+    date: "12/3",
+    title: "무신사도 피클 차단 — AI 대신 쓴 상품 후기 막았다",
+    desc: "무신사가 제휴 없는 피클의 후기 페이지 접속을 차단해 보안 확인 화면이 떠요. 쿠팡은 내일(12/4)부터 사전 승인 없는 외부 AI의 접근을 금지해요.",
+    url: "https://www.etoday.co.kr/news/view/2656466"
   },
   {
-    id: "p-20261203-3",
+    id: "p-20261203b3",
     cat: "pickle",
-    catLabel: "🥒 활용팁·루틴",
-    date: "추천 루틴",
-    title: "AI 비서에게 맡겨 두면 좋은 반복 루틴 3가지",
-    desc: "① 매일 아침 쇼핑몰 출석체크·쿠폰 확인 ② 관심사 대시보드 갱신 ③ 신청 마감 임박한 지원사업 알림 — 이렇게 세 가지를 맡겨 두면 놓치는 일이 줄어요.",
-    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+    catLabel: "🥒 피클·성장",
+    date: "12/3 모바일인덱스",
+    title: "피클 MAU 57만6,559명 — 신규 설치 클로드 바짝 추격",
+    desc: "지난달 MAU 57만6,559명으로 AI 앱 4위, 신규 설치 54만8,327건으로 클로드(55만6,811건)와 8천 건 차이예요. 1인당 월 이용시간은 1시간50분이에요.",
+    url: "https://www.fnnews.com/news/202612031056334314"
   },
   {
-    id: "p-20261203-4",
+    id: "p-20261203b4",
     cat: "pickle",
-    catLabel: "🥒 활용팁·사용법",
-    date: "사용법",
-    title: "대시보드 쓰는 법: 확인 체크 · 관심사 추가 · 홈 화면 설치",
-    desc: "카드의 '확인'을 누르면 남은 건수가 줄어들고, 쓰지 않는 관심사는 빼고 새 주제를 넣을 수 있어요. 브라우저 메뉴에서 '홈 화면에 추가'하면 앱처럼 열려요.",
-    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+    catLabel: "🥒 피클·미니앱",
+    date: "12/2 업데이트 · ~12/9 혜택",
+    title: "미니앱 만들어 친구와 함께 쓰기 — 사용량 1.5배도 12/9까지",
+    desc: "말로 시키면 단어장·가계부 같은 미니앱을 만들어 주고, 만든 앱을 친구에게 보내 같이 쓸 수 있어요. 사용량 1.5배와 티켓 할인은 12/9까지 연장됐어요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/%ED%94%BC%ED%81%B4-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EA%B4%80%EB%A0%A8-20261202-Aqq8zvBA"
   },
   {
-    id: "w-20261203-1",
+    id: "p-20261203b5",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·대시보드",
+    date: "12/2 공유",
+    title: "X 꿀팁: GitHub 비공개 저장소 + 피클 미니앱으로 'AI 비서실' 만들기",
+    desc: "Netlify·Cloudflare 배포 없이 피클 미니앱으로 바로 열리는 대시보드를 만드는 5단계. AI마다 JSON 파일 하나씩 맡겨 서로 덮어쓰지 않게 하는 게 핵심이에요.",
+    url: "https://x.com/TBJorry/status/2128274143607157146"
+  },
+  {
+    id: "p-20261203b6",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·후기",
+    date: "12/2 공유",
+    title: "X 꿀팁: 말 한마디로 당근 카페 운영 · 지식iN 답변 · 폰에서 3D 게임까지",
+    desc: "당근 카페 운영, 지식iN 답변, 폰에서 도는 Three.js 3D 게임까지 피클로 만들어 봤다는 후기예요. 초대장이 계속 풀려서 처음 써 보는 사람도 바로 시작할 수 있어요.",
+    url: "https://x.com/Mars_Ticket_KR/status/2128095752190828979"
+  },
+  {
+    id: "w-20261203b1",
     cat: "welfare",
-    catLabel: "🌱 복지·지원",
-    date: "국회 논의 중",
-    title: "아이맞이지원금·아동기본수당, 시행 전 출생아 소급 적용 추진",
-    desc: "국회 복지위 법안소위를 통과했어요. 2027년 7월 시행 예정이지만 시행 전에 태어난 아이까지 거슬러 지원하는 방안이 유력하게 논의되고 있어요.",
-    url: "https://www.hani.co.kr/arti/society/rights/1290261.html"
+    catLabel: "🌱 복지·출산",
+    date: "12/3 확정 · 12/7 법사위",
+    title: "아이맞이지원금·아동기본수당, 2027년 1~6월 출생아도 소급",
+    desc: "복지부 내년 예산 153.3조 확정. 첫째 1,000만·둘째 1,200만·셋째 1,500만원(우대지역 +500만), 아동기본수당 월 20만원에 가정양육 0~1세는 30만원 추가예요. 아동수당법 개정안은 12/7 전체회의를 남겼어요.",
+    url: "https://www.yna.co.kr/view/AKR20261203084500530"
   },
   {
-    id: "w-20261203-2",
+    id: "w-20261203b2",
     cat: "welfare",
-    catLabel: "🌱 복지·지원",
-    date: "12/2 본회의 통과",
-    title: "2027년 825조 예산안 통과 — 보육·소상공인 예산 증액",
-    desc: "0~2세 영유아 보육료 인상, 지역사랑상품권 2.56조 원, 소상공인 채무조정 5,000억 원이 증액 통과됐어요.",
-    url: "https://2026.segye.com/newsList/010101010000"
+    catLabel: "🌱 복지·소상공인",
+    date: "~12/4 마감",
+    title: "소상공인 무료 법률·노무 방문상담 — 100개사 선착순",
+    desc: "전문가가 사업장으로 찾아와 근로계약서·주휴수당·퇴직금, 상가임대차 분쟁·계약서 검토를 1:1로 봐 줘요. 노무 50개사·법률 50개사, 이메일 접수, 비용은 무료예요.",
+    url: "https://changgil.com/programs/bizinfo-pbln-000000000127845/"
   },
   {
-    id: "w-20261203-3",
+    id: "w-20261203b3",
     cat: "welfare",
-    catLabel: "🌱 복지·지원",
-    date: "마감 12/8 · 12/10",
-    title: "소상공인 온라인 판로·홍보 지원사업 신청 접수 중",
-    desc: "해외 온라인 플랫폼 판로지원(~12/8)과 4차 온라인 홍보 지원(~12/10)이 진행 중이에요. 온라인 판매를 한다면 조건을 확인해 볼 만해요.",
-    url: "https://www.sbiz24.kr/"
+    catLabel: "🌱 복지·소상공인",
+    date: "상시 신청",
+    title: "소상공인 경영안정 바우처 최대 25만원 + 두루누리 80% 지원",
+    desc: "연매출 1억400만원 미만이면 사업체당 25만원 바우처(전기·가스·수도, 4대보험, 연료비). 근로자 10명 미만은 두루누리로 국민연금·고용보험료 80%를 최대 36개월 지원받아요.",
+    url: "https://jiwonalimi.com/guide-regional-grants-2026"
   },
   {
-    id: "a-20261203-1",
+    id: "w-20261203b4",
+    cat: "welfare",
+    catLabel: "🌱 복지·장애인",
+    date: "상시 · 강서구",
+    title: "강서구, 장애인 이동보조기기 수리비 연 최대 25만원",
+    desc: "등록장애인 전동휠체어·실버카 등 수리비를 기초·차상위 연 25만원, 일반 연 15만원까지 지원해요. 수리의뢰서를 받아 지정 업체에 신청하고, 예산 소진 시 마감돼요.",
+    url: "https://tools.newbizok.com/subsidy-seoul-disabled/"
+  },
+  {
+    id: "w-20261203b5",
+    cat: "welfare",
+    catLabel: "🌱 복지·판로",
+    date: "~12/8 마감",
+    title: "해외 온라인 플랫폼 판로지원 2차 — 12/8까지 접수",
+    desc: "소상공인의 해외 플랫폼 입점·활용·물류를 지원하는 사업이에요. 아마존·큐텐 같은 해외 판매를 늘리려면 기업마당 공고에서 자격과 지원 범위를 확인해 보세요.",
+    url: "https://kwonsposter.blogspot.com/2026/11/2026-11-27-9-6-3.html"
+  },
+  {
+    id: "w-20261203b6",
+    cat: "welfare",
+    catLabel: "🌱 복지·주거",
+    date: "~12/31 마감",
+    title: "서울 무주택 출산가구 주거비 월 최대 30만원 — 12/31 접수 마감",
+    desc: "전세대출 이자·월세를 2년간 최대 720만원 실비 지원해요. 중위소득 180% 이하, 부모 모두 무주택, 보증금 5억원 이하 조건이고 출산 후 1년 안에 신청해야 해요.",
+    url: "https://hyetaekkok.com/guide/seoul-birth-childcare"
+  },
+  {
+    id: "a-20261203b1",
     cat: "ai",
     catLabel: "🤖 AI·할인이벤트",
-    date: "~12/31 이벤트",
-    title: "LG U+ 휴대폰결제 AI 구독 최대 5,000원 청구할인",
-    desc: "ChatGPT, Claude, Gemini, Grok 등 유료 플랜을 구글 플레이 U+ 휴대폰 결제로 신규 결제하면 최대 45%(5,000원) 할인돼요.",
-    url: "https://www.lguplus.com/benefit-event/ongoing/82633"
+    date: "~12/31",
+    title: "카드·통신사 AI 구독 할인 — 구글 AI 프로 월 19,800원",
+    desc: "LG U+로 구글 AI 프로 월 19,800원(32%↓), 신한 AI 구독 캐시백 최대 1만5천원(결제 12/31까지), KB 비자 40달러 이상 쿠팡캐시 1만원, 하나 MOVING은 AI 구독 50% 적립이에요.",
+    url: "https://www.aib.vote/plans"
   },
   {
-    id: "a-20261203-2",
+    id: "a-20261203b2",
     cat: "ai",
     catLabel: "🤖 AI·할인이벤트",
-    date: "~12/6 · ~12/31",
-    title: "Gemini 3.8 Flash API 연말 50% 할인 & Kling·Canva·QuillBot 특가",
-    desc: "Gemini 3.8 Flash API는 12월 말까지 반값이고, Kling AI(첫해 50%, ~12/3)·Canva Pro(3개월 50%, ~12/4)·QuillBot(40%, ~12/6)도 할인 중이에요.",
-    url: "https://promoclock.co/ko/deals/"
+    date: "~12/4 마감 포함",
+    title: "캔바 프로 3개월 50%(~12/4) · 캡컷 PC 첫 달 90% · KT 토큰팩토리 20%",
+    desc: "캔바 프로·비즈니스 월 요금제 첫 3개월 반값은 12/4까지, 캡컷 PC 월 구독 첫 달은 90% 할인이에요. KT 토큰팩토리는 12월 한 달 Kimi K3·GLM 5.3 Flash 등을 20% 깎아 줘요.",
+    url: "https://wonder2wonder.tistory.com/31"
   },
   {
-    id: "a-20261203-3",
+    id: "a-20261203b3",
     cat: "ai",
     catLabel: "🤖 AI·최신소식",
-    date: "12/15 출시 확정",
-    title: "국산 대국민 AI '모두의 AI' 12월 15일 정식 출시",
-    desc: "SKT·KT·카카오 컨소시엄으로 출시되며, 전자증명서 100여 종·국세 상담 등 공공 AI 서비스 46종도 순차 오픈 예정이에요.",
-    url: "https://develax.develrocket.com/insights/ai-daily-briefing-261202"
+    date: "12/3 re:Invent",
+    title: "AWS '아마존 에르고' 공개 — 1.1조 파라미터 오픈웨이트, 코딩 1위",
+    desc: "활성 550억 MoE에 100만 토큰 문맥, DeepSWE 74.2%로 미국 오픈웨이트 모델 1위예요. Bedrock에서 입력 $1·출력 $3, 작업당 1.41달러로 Kimi K3.1 Pro보다 10% 저렴해요.",
+    url: "https://www.fnnews.com/news/202612031358302124"
   },
   {
-    id: "a-20261203-4",
+    id: "a-20261203b4",
+    cat: "ai",
+    catLabel: "🤖 AI·최신소식",
+    date: "12/2 발표 · 12/10 안경",
+    title: "구글 'Gemini 4 Live' — 첫 응답 0.39초, 70개국어 실시간 통역",
+    desc: "Gemini 3.8 Live보다 3배 빠른 0.39초, 음성 에이전트 평가 Tau-Voice 2.0에서 79.6%예요. 음성 입출력 $3/$12로 GPT 리얼타임 2.1의 5분의 1 가격이고, 12/10 한국 스마트 안경에 들어가요.",
+    url: "https://www.aitimes.com/news/articleView.html?idxno=218059"
+  },
+  {
+    id: "a-20261203b5",
+    cat: "ai",
+    catLabel: "🤖 AI·최신소식",
+    date: "12월 중 출시",
+    title: "메타 '뮤즈' 이달 한국 상륙 — 피클과 정면 경쟁",
+    desc: "이메일·캘린더를 연결해 예약·쇼핑·결제까지 대신하는 개인 AI 에이전트예요. 국내 플랫폼사와 제휴를 준비 중이고, 무료 플랜에 파워 월 $20·맥시멈 월 $100이에요.",
+    url: "https://www.etnews.com/20261202000353"
+  },
+  {
+    id: "a-20261203b6",
     cat: "ai",
     catLabel: "🤖 AI·최신소식",
     date: "12/2 발표",
-    title: "AWS Bedrock 'Claude Managed Agents' 프리뷰 & OpenAI 보안 협력",
-    desc: "티켓 처리·문서 검토 에이전트를 AWS 안에서 운영하는 기능이 열렸고, OpenAI는 적격 기업 대상 Daybreak 보안 모델을 제공해요.",
-    url: "https://blogflow.kr/ai-news-20261202/"
+    title: "클로드, 이제 회사 전산실에서 — AWS AI 팩토리·Managed Agents",
+    desc: "금융·공공처럼 데이터 반출이 막힌 곳도 자체 데이터센터에서 클로드 오퍼스·소네트·페이블을 돌릴 수 있게 됐어요. Bedrock의 Claude Managed Agents도 프리뷰로 열렸어요.",
+    url: "https://www.yna.co.kr/view/AKR20261203003900017"
   },
   {
-    id: "a-20261203-5",
+    id: "a-20261203b7",
     cat: "ai",
     catLabel: "🤖 AI·새모델분석",
-    date: "12/1 요금·성능",
-    title: "Gemini 4 Carbon(60.1점) vs Neon(59.8점) 가성비 분석",
-    desc: "12/1부터 Carbon 도입가가 끝나 입력 $4·출력 $20(과제당 약 1만 원)로 2배 올랐어요. 점수가 비슷한 Neon($3·$15, 약 4,959원)이 절반 비용이에요.",
-    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+    date: "가격·성능 분석",
+    title: "GPT-6.2 Astra·Sol — 출력 토큰 줄여 작업당 비용 낮춘 새 기준",
+    desc: "Astra는 입력 $8·출력 $40(20% 인하, 캐시 입력 60%↓), Sol은 $2/$10이에요. 출력 토큰을 덜 써서 같은 한도로 더 많은 일을 할 수 있고, ChatGPT Work·Codex에서 Plus부터 쓸 수 있어요.",
+    url: "https://openai.com/ko-KR/index/introducing-gpt-6-2-astra-sol/"
   },
   {
-    id: "a-20261203-6",
+    id: "a-20261203b8",
     cat: "ai",
     catLabel: "🤖 AI·새모델분석",
-    date: "최신 벤치마크",
-    title: "최상위 모델 비교: Claude Fable 5.2(64.8점) vs GPT-6.2 Astra(62.2점)",
-    desc: "Fable 5.2가 최고 지능지수를 기록했지만 과제당 비용($26.54)이 높고, Astra($4.00)와 소형 모델 Inkling 2 Mini($0.59)가 가성비로 주목받고 있어요.",
-    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+    date: "12/3 벤치마크",
+    title: "Gemini 4 Neon $3/$15 · Hydrogen $1.50/$7.50 — 가성비 라인업",
+    desc: "Neon은 지능지수 61로 전체 3위인데 Carbon보다 훨씬 싸고, 캐시 입력은 95% 할인된 $0.15예요. Hydrogen은 51점으로 Argon을 앞서면서 작업을 2.5배 빨리 끝내요.",
+    url: "https://aibriefs.news/ai-news-today"
   },
   {
-    id: "a-20261203-7",
+    id: "a-20261203b9",
+    cat: "ai",
+    catLabel: "🤖 AI·새모델분석",
+    date: "12/3 공개",
+    title: "Ai2 'MolmoWeb 2' 오픈 웹 에이전트 4B~27B 공개",
+    desc: "웹 탐색 성공률이 27B에서 75.3%로 10.5%p 올랐고 유해 요청 거부율은 95.5%예요. 모델·학습 데이터·코드를 모두 공개해 내 사이트에 맞춰 직접 훈련할 수 있어요.",
+    url: "https://newweb.media/a/261203-h8e59s"
+  },
+  {
+    id: "a-20261203b10",
+    cat: "ai",
+    catLabel: "🤖 AI·최신소식",
+    date: "11/30 업데이트",
+    title: "그록: 커서가 'Grok Build'로 — X 구독 하나에 Grok·Grok Bot·X Premium",
+    desc: "xAI가 코딩 도구 커서를 Grok Build로 합쳤어요. X 구독 하나로 Grok·Grok Bot·Grok Build·X Premium을 쓰고, Grok 5는 내년 1분기 6조 파라미터로 나온다는 얘기가 돌아요.",
+    url: "https://grok.com/news"
+  },
+  {
+    id: "a-20261203b11",
     cat: "ai",
     catLabel: "🤖 AI·활용법",
-    date: "비용 절감 팁",
-    title: "API 비용 절반 줄이는 모델 라우팅 & 퇴역 모델 자동 전환 주의",
-    desc: "어려운 추론만 Carbon·Astra에 보내고 일반 작업은 Neon·Hydrogen으로 나누면 비용이 크게 줄어요. 옛 Gemini 2.5·Sonnet 4.5 호출은 새 모델로 바꿔 두세요.",
-    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+    date: "논문 팁",
+    title: "AI 에이전트는 '껍데기'를 줄여야 성능이 오른다 — Freehand 실험",
+    desc: "셸·메모리·미터만 주고 나머지는 모델이 정하게 했더니 5개 도메인에서 평균 5.1점 높고 비용은 49% 낮았어요. 내가 짜 둔 복잡한 루틴을 줄이는 게 실전 팁이에요.",
+    url: "https://sguys99.github.io/global-ai-news/edition/2026-12-03/"
   },
   {
-    id: "a-20261203-8",
-    cat: "ai",
-    catLabel: "🤖 AI·활용법",
-    date: "일상 팁",
-    title: "온라인 쇼핑몰 상품 설명·문의 답변 초안 자동화하기",
-    desc: "상품 상세 요약과 고객 문의 답변 초안을 AI로 만들고, 매일 반복해서 확인하는 정보는 이렇게 대시보드나 표로 묶어 두면 편해요.",
-    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
-  },
-  {
-    id: "j-20261203-1",
+    id: "j-20261203b1",
     cat: "job",
-    catLabel: "💼 구인공고",
-    date: "신규 등록",
-    title: "[잡코리아] 이커머스 운영·MD·영업 경력 공채 신규 등록",
-    desc: "연말 채용 시장에 이커머스 운영, MD, 영업 직무 경력 공채가 새로 올라오고 있어요. 관심 직무로 알림을 걸어 두면 편해요.",
-    url: "https://www.jobkorea.co.kr/"
+    catLabel: "💼 구인공고·MD",
+    date: "~12/3 마감",
+    title: "[아이닉] 성수동 MD영업·마케팅 — 오늘 23:59 마감",
+    desc: "온·오프라인 유통채널 영업과 MD 운영, 네이버·메타 광고까지 맡아요. 경력 3년 이상, 서울 성수동, 포트폴리오 제출이에요.",
+    url: "https://zighang.com/recruitment/2d9ef4ab-6a37-4bf6-8236-d7b2e5fe81d9"
   },
   {
-    id: "j-20261203-2",
+    id: "j-20261203b2",
     cat: "job",
-    catLabel: "💼 구인공고",
-    date: "12/2 도착",
-    title: "[사람인] 영업·판매·무역 경력공채 모음",
-    desc: "이커머스·MD·영업 경력에 맞는 공채 리스트가 올라와 있어요. 지역과 연봉 조건으로 걸러서 보면 찾기 쉬워요.",
-    url: "https://www.saramin.co.kr/"
+    catLabel: "💼 구인공고·글로벌",
+    date: "~12/4 마감",
+    title: "[크리스틴컴퍼니] 글로벌 이커머스 MD(일본시장) — 12/4 마감",
+    desc: "라쿠텐 이치바 운영 대행사 관리와 큐텐·아마존 재팬 확장까지 맡아요. 경력 3년 이상, 영어·일본어 필요, 서울 근무예요.",
+    url: "https://zighang.com/recruitment/a1dde670-f147-46e0-b965-e5730a597507"
   },
   {
-    id: "j-20261203-3",
+    id: "j-20261203b3",
     cat: "job",
-    catLabel: "💼 구인공고",
-    date: "추천",
-    title: "[원티드] 이커머스·AI 활용 직무 맞춤 추천 받기",
-    desc: "구직 상태를 설정해 두면 매일 아침 맞춤 포지션과 연봉 조건을 함께 추려 받을 수 있어요.",
-    url: "https://www.wanted.co.kr/"
-  },
-  {
-    id: "d-20261203-1",
-    cat: "deal",
-    catLabel: "🛍️ 할인상품",
+    catLabel: "💼 구인공고·온라인",
     date: "~12/5 마감",
-    title: "지마켓 월첫세일 — 하나카드 스마일페이 최대 7% 즉시할인",
-    desc: "12/1~12/5 행사 상품 최대 7%(최대 15만 원) 즉시할인과 12월 주문서 최대 2,000원 즉시할인이 진행 중이에요.",
+    title: "[선해수산] 온라인 MD — 연봉 4,500만원, 12/5 마감",
+    desc: "자사몰·스마트스토어·쿠팡·오픈마켓 운영과 프로모션 기획을 맡아요. 경력 2년 이상, 경기 근무, 식품·명절 선물세트 경험은 우대예요.",
+    url: "https://zighang.com/recruitment/a9974991-06b2-478a-ba0a-90864985457a"
+  },
+  {
+    id: "j-20261203b4",
+    cat: "job",
+    catLabel: "💼 구인공고·유통",
+    date: "~12/5 마감",
+    title: "[톤28] 커머스 MD 시니어(유통채널 운영) — 12/5 마감",
+    desc: "올리브영·홈쇼핑·면세·이커머스 채널 전략과 P&L 책임을 맡아요. 경력 5년 이상, 경기 근무, 뷰티·헬스 채널 운영 경험이 필요해요.",
+    url: "https://zighang.com/recruitment/65f16869-40a3-4329-8c84-2fd229496adc"
+  },
+  {
+    id: "j-20261203b5",
+    cat: "job",
+    catLabel: "💼 구인공고·식품",
+    date: "~12/7 마감",
+    title: "[맛있데이] 온라인·식품 MD — 연봉 5,000~6,000만원",
+    desc: "카페24·스마트스토어 운영과 기획전·공동구매·라이브커머스를 맡아요. 경력 2년 이상, 서울 강남, 계약직이에요.",
+    url: "https://zighang.com/recruitment/c3a27aaa-9043-4cac-ad84-f90654c1a5fd"
+  },
+  {
+    id: "d-20261203b1",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품·마트",
+    date: "~12/6 마감",
+    title: "이마트 고래잇 페스타 — 딸기 8,990원·한우 등심 50%",
+    desc: "국산 딸기 500g 8,990원(신세계포인트), 한우 등심 100g 7,690원(12/4~6, 행사카드), 오븐구이 치킨 두 마리 9,980원, 생굴 5,490원이에요.",
+    url: "https://store.emart.com/news/leaflet.do?trcknCode=header_leaflet"
+  },
+  {
+    id: "d-20261203b2",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품·마트",
+    date: "~12/6 마감",
+    title: "롯데마트 통큰데이 — 미국산 스테이크·딸기 50%, 방어회 28,952원",
+    desc: "롯데·삼성·신한·BC·NH카드로 스테이크 반값, 한우 등심은 엘포인트 40%, 큰 치킨 8,994원이에요. 7만원 이상 사면 '2027 통큰 달력'을 선착순으로 줘요.",
+    url: "https://www.miz.co.kr/momboard/read.php?number=512920&table=AAX_036"
+  },
+  {
+    id: "d-20261203b3",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품·노브랜드",
+    date: "~12/9 전단",
+    title: "노브랜드 — 영주사과 3kg 9,990원·장희딸기 12,990원",
+    desc: "신세계포인트 적립 시 사과·딸기 50% 할인, 열라면 5입 2,980원이에요. 삼성카드로 3만원 이상 결제하면 2,000원을 더 깎아 줘요.",
+    url: "https://modupay.app/mart/no-brand"
+  },
+  {
+    id: "d-20261203b4",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품·온라인",
+    date: "~12/5 마감",
+    title: "지마켓 월첫세일 — 하나카드 스마일페이 최대 7%",
+    desc: "행사 상품을 하나카드 스마일페이로 결제하면 최대 7%(최대 15만원) 즉시할인, 12월 주문서는 최대 2,000원 더 깎여요.",
     url: "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60681"
   },
   {
-    id: "d-20261203-2",
+    id: "d-20261203b5",
     cat: "deal",
-    catLabel: "🛍️ 할인상품",
+    catLabel: "🛍️ 할인상품·카드",
     date: "~12/31",
-    title: "삼성카드 12월 LINK PLUS+ — G마켓·옥션·네이버+스토어 6천원 할인",
-    desc: "삼성카드 LINK에서 혜택 연결 후 G마켓·옥션·롯데마트·네이버+스토어 결제 시 최대 6,000원 할인돼요.",
-    url: "https://www.getggulggeok.com/theme/mart"
+    title: "신한 이마트 10만원 결제 시 10만원 차감 · 삼성 노브랜드 할인",
+    desc: "이마트 신한카드로 이마트·트레이더스·에브리데이·노브랜드에서 합산 10만원을 쓰면 결제대금에서 10만원을 빼 줘요. 삼성카드는 노브랜드 3만/5만원 결제 시 2,000/4,000원 할인이에요.",
+    url: "https://modupay.app/mart/no-brand"
   },
   {
-    id: "d-20261203-3",
-    cat: "deal",
-    catLabel: "🛍️ 할인상품",
-    date: "~12/30",
-    title: "KB국민카드 — 홈플러스 익스프레스 딸기·축산·간편식 즉시할인",
-    desc: "매주 화요일 카테고리별 최대 5,000원 즉시할인(오프라인) 및 행사상품 즉시할인이 적용돼요.",
-    url: "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023"
-  },
-  {
-    id: "t-20261203-1",
+    id: "t-20261203b1",
     cat: "trend",
-    catLabel: "🔥 트렌드·이슈",
-    date: "실검 1위",
-    title: "2027년 825조 원 예산안 국회 본회의 여야 합의 통과",
-    desc: "2년 연속 법정 처리 시한을 지켰으며, 미래대응기금 신설과 민생·아동·소상공인 예산 증액이 핵심이에요.",
+    catLabel: "🔥 트렌드·사회",
+    date: "12/3 11시",
+    title: "김건희 '매관매직' 징역 5년 확정 — 대법 생중계 선고",
+    desc: "대법원이 반클리프 목걸이·디올 가방 수수 혐의를 유죄로 보고 2심 징역 5년을 그대로 확정했어요. 선고는 생중계로 진행됐어요.",
+    url: "https://www.yna.co.kr/view/MYH20261203011800038"
+  },
+  {
+    id: "t-20261203b2",
+    cat: "trend",
+    catLabel: "🔥 트렌드·정치",
+    date: "12/3",
+    title: "12·3 비상계엄 2년 — 첫 '국민주권의 날' 기념식",
+    desc: "국회에서 첫 기념식이 열렸고 이재명 대통령은 '국민의 뜻에 따라 분골쇄신하겠다'고 밝혔어요. 윤석열 전 대통령은 옥중 기도문을 공개했어요.",
     url: "https://news.sbs.co.kr/news/newsflash.do?pageDate=20261203"
   },
   {
-    id: "t-20261203-2",
+    id: "t-20261203b3",
     cat: "trend",
-    catLabel: "🔥 트렌드·이슈",
-    date: "검색량 10만+",
-    title: "'오마하의 현인' 워런 버핏 별세 (향년 96세)",
-    desc: "가치투자의 전설 워런 버핏이 우리 돈 약 80조 원을 기부하고 별세하며 전 세계 투자자들의 추모가 이어지고 있어요.",
-    url: "https://dima.tools/trending/"
+    catLabel: "🔥 트렌드·북중",
+    date: "12/3",
+    title: "김정은, 첫 국빈 방중 마무리 — 톈진 시찰·북중 밀착 과시",
+    desc: "김 위원장이 톈진 도시계획전람관과 고문화거리를 둘러보고 귀국길에 올랐어요. 청와대는 북핵 해결과 대화 재개 여건 조성을 위해 관련국과 소통하겠다고 밝혔어요.",
+    url: "https://www.yna.co.kr/view/MYH20261203005700038"
   },
   {
-    id: "t-20261203-3",
+    id: "t-20261203b4",
     cat: "trend",
-    catLabel: "🔥 트렌드·이슈",
-    date: "IT·문화 이슈",
-    title: "한지 유네스코 등재 & 삼성SDI 소듐 배터리 수명 18배 향상",
-    desc: "한국 전통 한지가 유네스코에 등재됐고, 삼성SDI는 차세대 무음극 소듐 배터리 수명을 18배 높인 기술을 공개했어요.",
-    url: "https://dima.tools/trending/"
+    catLabel: "🔥 트렌드·경제",
+    date: "12/3 확정",
+    title: "825조 예산안 확정 — 미래대응기금 201.5조·지역화폐 7조 증액",
+    desc: "정부안보다 4조1천억원 늘어난 825조260억원이에요. 영유아 보육료·참전명예수당이 늘고, 지역사랑상품권 발행이 32조6천억원으로 7조원 늘었어요.",
+    url: "https://www.market-ink.co.kr/news/articleView.html?idxno=16321"
   },
   {
-    id: "t-20261203-4",
+    id: "t-20261203b5",
     cat: "trend",
     catLabel: "🔥 화젯거리·사회",
-    date: "실시간 화제",
-    title: "클로드 채팅창 '본사 폭파' 글에 FBI 공조 → 남양주 경찰 특공대 출동",
-    desc: "답변이 마음에 안 든다며 클로드 채팅창에 협박 글을 남긴 남양주 40대 집에 미국 FBI 공조 요청으로 경찰이 출동해 수색하는 소동이 벌어졌어요.",
-    url: "https://trafficscent.com/reports/2026-12-03"
+    date: "12/3",
+    title: "AI로 세무사 시험 수석 합격한 30대, 구속심사 출석",
+    desc: "AI를 이용해 부정행위를 하고 자수한 한모(34)씨가 '수험생들에게 죄송하다'고 했어요. 구속 여부는 이르면 오늘 결정돼요.",
+    url: "https://www.yna.co.kr/view/AKR20261203051300004"
   },
   {
-    id: "t-20261203-5",
+    id: "t-20261203b6",
     cat: "trend",
-    catLabel: "🔥 화젯거리·스포츠",
-    date: "실검 상위",
-    title: "프로야구대상 김도영 대상 & 강민호 최고포수 · 박수홍 98억 소송 항소",
-    desc: "마르디 메크르디 프로야구대상에서 김도영이 첫 대상을 받았고, 박수홍은 친형 부부 상대 98억 손배소 1심 패소에 항소했어요.",
-    url: "https://gallayo.com/magazine/2026-12-03"
+    catLabel: "🔥 트렌드·법조",
+    date: "12/3",
+    title: "조희대 대법원장 탄핵 추진 — 국제법관협회 '즉각 중단' 촉구",
+    desc: "90여 개국 법관단체가 사법독립을 위협한다며 중단을 촉구했어요. 서울중앙지법 판사들은 12/7 회의를 열어 대응 방안을 논의해요.",
+    url: "https://news.sbs.co.kr/news/newsflash.do?pageDate=20261203"
   },
   {
-    id: "t-20261203-6",
+    id: "t-20261203b7",
     cat: "trend",
-    catLabel: "🔥 화젯거리·연예",
-    date: "실시간 이슈",
-    title: "양홍원 마포 길거리 몸싸움(화해) & 전도연 亞 최초 뉴욕비평가 여우주연상",
-    desc: "양홍원이 프로듀서 류하이프와 몸싸움으로 경찰이 출동했다가 초고속 화해했고, 배우 전도연은 아시아 최초로 뉴욕비평가협회 여우주연상을 받았어요.",
-    url: "https://gallayo.com/magazine/2026-12-03"
+    catLabel: "🔥 트렌드·문화",
+    date: "12/3",
+    title: "북한 태권도, 유네스코 인류무형유산 단독 등재 — 남북 공동 무산",
+    desc: "중국 샤먼 회의에서 '조선민주주의인민공화국의 전통무술-태권도'로 등재됐어요. 북한의 6번째 인류무형유산이고, 한국은 2028년 인삼문화 뒤라 빨라야 2030년에 올릴 수 있어요.",
+    url: "https://www.yna.co.kr/view/AKR20261203042000005"
   },
   {
-    id: "t-20261203-7",
+    id: "t-20261203b8",
     cat: "trend",
-    catLabel: "🔥 화젯거리·문화",
-    date: "12/3 예매율",
-    title: "부산 1호선 중학생 운전실 침입 시도 · '듄: 파트 3' 예매 16만 장 1위",
-    desc: "부산지하철 1호선 운전실에 열쇠로 무단 진입을 시도한 중학생들이 경찰 조사를 받았고, 영화계에선 '듄: 파트 3'가 9일 연속 예매 1위를 달리고 있어요.",
-    url: "https://www.econovill.com/news/articleView.html?idxno=759329"
+    catLabel: "🔥 트렌드·증시",
+    date: "12/3 장중",
+    title: "코스피 6거래일째 상승 5,400선 · 자영업자 변동금리 대출 747조",
+    desc: "코스피는 장 초반 1%대 올라 5,404까지 갔어요. 금리가 0.25%p 오르면 자영업자 이자가 1.9조원 늘어나는 구조라 대출 관리가 필요해요.",
+    url: "https://www.yna.co.kr/view/AKR20261203047100008"
   },
   {
-    id: "t-20261203-8",
+    id: "t-20261203b9",
     cat: "trend",
     catLabel: "🔥 트렌드·셀러주의",
     date: "12/4 시행",
     title: "쿠팡, 내일(12/4)부터 미승인 외부 AI 에이전트 접근 금지",
-    desc: "쿠팡이 12/4부터 미승인 외부 AI의 서비스 접근을 차단하고, 통신3사·네이버도 AI 대리전화 응대 제한 방침을 밝혀 셀러·자동화 방식에 영향이 있어요.",
-    url: "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02004086645674912"
+    desc: "사전 서면 승인 없이 AI 에이전트·봇·크롤러로 쿠팡에 접속하면 제한돼요. 상품 수집·주문·결제는 물론 접속 단계부터 적용돼 셀러 자동화 점검이 필요해요.",
+    url: "https://shopcafe.cafe24.com/mp/board/notice/front/popview?board_no=15462"
   }
 ];
 

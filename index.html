@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 관심사 대시보드</title>
+<meta name="description" content="복지·AI·구인·할인·트렌드 소식을 한 화면에서 확인하는 오늘의 관심사 대시보드">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="관심사보드">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --text: #1b1917;
+    --sub: #6c665f;
+    --line: #e7e2d8;
+    --accent: #2264ff;
+    --accent-soft: #eef3ff;
+    --tag-welfare: #118a5c;
+    --tag-welfare-bg: #e9f8f1;
+    --tag-ai: #6c3ef5;
+    --tag-ai-bg: #f2edff;
+    --tag-job: #d96b14;
+    --tag-job-bg: #fff3e8;
+    --tag-deal: #d92d5c;
+    --tag-deal-bg: #ffedf2;
+    --tag-trend: #1b6de5;
+    --tag-trend-bg: #ebf3ff;
+    --tag-pickle: #2e9e44;
+    --tag-pickle-bg: #eaf9ed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131210;
+      --card: #1e1c19;
+      --text: #f3f0ea;
+      --sub: #a39b90;
+      --line: #302c26;
+      --accent: #5b8cff;
+      --accent-soft: #1d2842;
+      --tag-welfare: #4ad29c;
+      --tag-welfare-bg: #132d23;
+      --tag-ai: #a98bff;
+      --tag-ai-bg: #261e3d;
+      --tag-job: #ff9c4d;
+      --tag-job-bg: #352213;
+      --tag-deal: #ff6b91;
+      --tag-deal-bg: #361722;
+      --tag-trend: #6ba8ff;
+      --tag-trend-bg: #17273f;
+      --tag-pickle: #5ce077;
+      --tag-pickle-bg: #142f1b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .title-box h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+  .summary-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 440px minmax(0, 1fr);
+      gap: 20px;
+    }
+    .room-panel {
+      position: sticky;
+      top: 14px;
+    }
+  }
+
+  .room-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 12px;
+    overflow: hidden;
+  }
+  .room-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fbf7ef;
+  }
+  .room-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.92);
+    background: rgba(24, 23, 21, 0.82);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    backdrop-filter: blur(6px);
+    transition: transform 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+  .hotspot:active { transform: translate(-50%, -50%) scale(0.95); }
+  .hotspot.active {
+    background: var(--accent);
+    border-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.07);
+    z-index: 3;
+  }
+  .hotspot .cnt {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+  }
+  .room-hint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--sub);
+  }
+  .reset-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--text);
+    color: var(--card);
+    border-color: var(--text);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: opacity 0.15s ease;
+  }
+  .card.done { opacity: 0.58; }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .badge.welfare { color: var(--tag-welfare); background: var(--tag-welfare-bg); }
+  .badge.ai { color: var(--tag-ai); background: var(--tag-ai-bg); }
+  .badge.job { color: var(--tag-job); background: var(--tag-job-bg); }
+  .badge.deal { color: var(--tag-deal); background: var(--tag-deal-bg); }
+  .badge.trend { color: var(--tag-trend); background: var(--tag-trend-bg); }
+  .badge.pickle { color: var(--tag-pickle); background: var(--tag-pickle-bg); }
+  .date-tag { font-size: 11px; color: var(--sub); }
+  .card-title { font-size: 15.5px; font-weight: 700; line-height: 1.38; margin-top: 8px; }
+  .card-desc { font-size: 13px; color: var(--sub); margin-top: 6px; }
+  .card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .action-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .action-btn.primary {
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .check-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--sub);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .check-btn.checked {
+    background: var(--text);
+    color: var(--card);
+    border-color: var(--text);
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: rgba(24, 23, 21, 0.92);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer.note {
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--sub);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-box">
+      <h1>📰 오늘의 관심사 대시보드</h1>
+      <div class="subtitle"><span id="today">오늘</span> · 방 안의 물건을 눌러 관심사를 골라 보세요</div>
+    </div>
+    <div class="summary-pill" id="counter">총 0건 · 0건 확인</div>
+  </header>
+
+  <div class="layout">
+    <section class="room-panel">
+      <div class="room-stage">
+        <img src="room.png" alt="아이소메트릭 관심사 서재" width="1254" height="1254">
+        <button class="hotspot" data-cat="pickle" style="left:13%; top:60%;">🥒 활용팁 <span class="cnt" id="cnt-pickle">4</span></button>
+        <button class="hotspot" data-cat="welfare" style="left:24%; top:38%;">🌱 복지 <span class="cnt" id="cnt-welfare">3</span></button>
+        <button class="hotspot" data-cat="ai" style="left:58%; top:45%;">🤖 AI·할인 <span class="cnt" id="cnt-ai">8</span></button>
+        <button class="hotspot" data-cat="job" style="left:60%; top:68%;">💼 구인공고 <span class="cnt" id="cnt-job">3</span></button>
+        <button class="hotspot" data-cat="deal" style="left:72%; top:80%;">🛍️ 할인상품 <span class="cnt" id="cnt-deal">3</span></button>
+        <button class="hotspot" data-cat="trend" style="left:80%; top:38%;">🔥 트렌드 <span class="cnt" id="cnt-trend">3</span></button>
+      </div>
+      <div class="room-hint">
+        <span id="room-status">전체 관심사 보는 중</span>
+        <button class="reset-btn" id="show-all-btn">전체 보기</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">전체</button>
+        <button class="tab" data-cat="pickle">🥒 활용팁</button>
+        <button class="tab" data-cat="welfare">🌱 복지·지원</button>
+        <button class="tab" data-cat="ai">🤖 AI·할인</button>
+        <button class="tab" data-cat="job">💼 구인공고</button>
+        <button class="tab" data-cat="deal">🛍️ 할인상품</button>
+        <button class="tab" data-cat="trend">🔥 트렌드·이슈</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <footer class="note">
+    확인 표시는 이 기기 브라우저에만 저장됩니다 · 관심사 소식은 주제별로 계속 갱신됩니다
+  </footer>
+</div>
+<div class="toast" id="toast">링크를 복사했어요</div>
+
+<script>
+const CAT_NAMES = {
+  all: "전체 관심사 보는 중",
+  pickle: "🥒 활용팁 · AI 비서 쓰는 법",
+  welfare: "📚 책장 · 복지·지원 소식",
+  ai: "🤖 데스크 로봇 · AI·할인 소식",
+  job: "💼 서류가방 · 구인공고 소식",
+  deal: "🛍️ 쇼핑백 · 할인상품 소식",
+  trend: "📺 뉴스 TV · 트렌드·이슈"
+};
+
+const ITEMS = [
+  {
+    id: "p-20261203-1",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·업데이트",
+    date: "~12/9 이벤트",
+    title: "AI 비서 최신 업데이트: 맞춤 미니앱 & 사용량 1.5배 연장",
+    desc: "원하는 대시보드나 가계부 같은 미니앱을 직접 만들어 공유할 수 있고, 12월 9일까지 사용량 1.5배 및 티켓 할인이 연장됐어요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+  },
+  {
+    id: "p-20261203-2",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·커뮤니티",
+    date: "커뮤니티",
+    title: "유저 활용 꿀팁: 가족 가계부 미니앱 · 서류 작성 · 예약",
+    desc: "AI 에이전트 사용자 카페(멤버 700명대)에 가족 공유 가계부, 단어장, 서류 작성 등 다양한 활용 후기가 올라오고 있어요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+  },
+  {
+    id: "p-20261203-3",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·루틴",
+    date: "추천 루틴",
+    title: "AI 비서에게 맡겨 두면 좋은 반복 루틴 3가지",
+    desc: "① 매일 아침 쇼핑몰 출석체크·쿠폰 확인 ② 관심사 대시보드 갱신 ③ 신청 마감 임박한 지원사업 알림 — 이렇게 세 가지를 맡겨 두면 놓치는 일이 줄어요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+  },
+  {
+    id: "p-20261203-4",
+    cat: "pickle",
+    catLabel: "🥒 활용팁·사용법",
+    date: "사용법",
+    title: "대시보드 쓰는 법: 확인 체크 · 관심사 추가 · 홈 화면 설치",
+    desc: "카드의 '확인'을 누르면 남은 건수가 줄어들고, 쓰지 않는 관심사는 빼고 새 주제를 넣을 수 있어요. 브라우저 메뉴에서 '홈 화면에 추가'하면 앱처럼 열려요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+  },
+  {
+    id: "w-20261203-1",
+    cat: "welfare",
+    catLabel: "🌱 복지·지원",
+    date: "국회 논의 중",
+    title: "아이맞이지원금·아동기본수당, 시행 전 출생아 소급 적용 추진",
+    desc: "국회 복지위 법안소위를 통과했어요. 2027년 7월 시행 예정이지만 시행 전에 태어난 아이까지 거슬러 지원하는 방안이 유력하게 논의되고 있어요.",
+    url: "https://www.hani.co.kr/arti/society/rights/1290261.html"
+  },
+  {
+    id: "w-20261203-2",
+    cat: "welfare",
+    catLabel: "🌱 복지·지원",
+    date: "12/2 본회의 통과",
+    title: "2027년 825조 예산안 통과 — 보육·소상공인 예산 증액",
+    desc: "0~2세 영유아 보육료 인상, 지역사랑상품권 2.56조 원, 소상공인 채무조정 5,000억 원이 증액 통과됐어요.",
+    url: "https://2026.segye.com/newsList/010101010000"
+  },
+  {
+    id: "w-20261203-3",
+    cat: "welfare",
+    catLabel: "🌱 복지·지원",
+    date: "마감 12/8 · 12/10",
+    title: "소상공인 온라인 판로·홍보 지원사업 신청 접수 중",
+    desc: "해외 온라인 플랫폼 판로지원(~12/8)과 4차 온라인 홍보 지원(~12/10)이 진행 중이에요. 온라인 판매를 한다면 조건을 확인해 볼 만해요.",
+    url: "https://www.sbiz24.kr/"
+  },
+  {
+    id: "a-20261203-1",
+    cat: "ai",
+    catLabel: "🤖 AI·할인이벤트",
+    date: "~12/31 이벤트",
+    title: "LG U+ 휴대폰결제 AI 구독 최대 5,000원 청구할인",
+    desc: "ChatGPT, Claude, Gemini, Grok 등 유료 플랜을 구글 플레이 U+ 휴대폰 결제로 신규 결제하면 최대 45%(5,000원) 할인돼요.",
+    url: "https://www.lguplus.com/benefit-event/ongoing/82633"
+  },
+  {
+    id: "a-20261203-2",
+    cat: "ai",
+    catLabel: "🤖 AI·할인이벤트",
+    date: "~12/6 · ~12/31",
+    title: "Gemini 3.8 Flash API 연말 50% 할인 & Kling·Canva·QuillBot 특가",
+    desc: "Gemini 3.8 Flash API는 12월 말까지 반값이고, Kling AI(첫해 50%, ~12/3)·Canva Pro(3개월 50%, ~12/4)·QuillBot(40%, ~12/6)도 할인 중이에요.",
+    url: "https://promoclock.co/ko/deals/"
+  },
+  {
+    id: "a-20261203-3",
+    cat: "ai",
+    catLabel: "🤖 AI·최신소식",
+    date: "12/15 출시 확정",
+    title: "국산 대국민 AI '모두의 AI' 12월 15일 정식 출시",
+    desc: "SKT·KT·카카오 컨소시엄으로 출시되며, 전자증명서 100여 종·국세 상담 등 공공 AI 서비스 46종도 순차 오픈 예정이에요.",
+    url: "https://develax.develrocket.com/insights/ai-daily-briefing-261202"
+  },
+  {
+    id: "a-20261203-4",
+    cat: "ai",
+    catLabel: "🤖 AI·최신소식",
+    date: "12/2 발표",
+    title: "AWS Bedrock 'Claude Managed Agents' 프리뷰 & OpenAI 보안 협력",
+    desc: "티켓 처리·문서 검토 에이전트를 AWS 안에서 운영하는 기능이 열렸고, OpenAI는 적격 기업 대상 Daybreak 보안 모델을 제공해요.",
+    url: "https://blogflow.kr/ai-news-20261202/"
+  },
+  {
+    id: "a-20261203-5",
+    cat: "ai",
+    catLabel: "🤖 AI·새모델분석",
+    date: "12/1 요금·성능",
+    title: "Gemini 4 Carbon(60.1점) vs Neon(59.8점) 가성비 분석",
+    desc: "12/1부터 Carbon 도입가가 끝나 입력 $4·출력 $20(과제당 약 1만 원)로 2배 올랐어요. 점수가 비슷한 Neon($3·$15, 약 4,959원)이 절반 비용이에요.",
+    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+  },
+  {
+    id: "a-20261203-6",
+    cat: "ai",
+    catLabel: "🤖 AI·새모델분석",
+    date: "최신 벤치마크",
+    title: "최상위 모델 비교: Claude Fable 5.2(64.8점) vs GPT-6.2 Astra(62.2점)",
+    desc: "Fable 5.2가 최고 지능지수를 기록했지만 과제당 비용($26.54)이 높고, Astra($4.00)와 소형 모델 Inkling 2 Mini($0.59)가 가성비로 주목받고 있어요.",
+    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+  },
+  {
+    id: "a-20261203-7",
+    cat: "ai",
+    catLabel: "🤖 AI·활용법",
+    date: "비용 절감 팁",
+    title: "API 비용 절반 줄이는 모델 라우팅 & 퇴역 모델 자동 전환 주의",
+    desc: "어려운 추론만 Carbon·Astra에 보내고 일반 작업은 Neon·Hydrogen으로 나누면 비용이 크게 줄어요. 옛 Gemini 2.5·Sonnet 4.5 호출은 새 모델로 바꿔 두세요.",
+    url: "https://www.swarchitect.net/ai-launches-2026-12/"
+  },
+  {
+    id: "a-20261203-8",
+    cat: "ai",
+    catLabel: "🤖 AI·활용법",
+    date: "일상 팁",
+    title: "온라인 쇼핑몰 상품 설명·문의 답변 초안 자동화하기",
+    desc: "상품 상세 요약과 고객 문의 답변 초안을 AI로 만들고, 매일 반복해서 확인하는 정보는 이렇게 대시보드나 표로 묶어 두면 편해요.",
+    url: "https://cafe.daangn.com/pikeul-naman-ui/posts/"
+  },
+  {
+    id: "j-20261203-1",
+    cat: "job",
+    catLabel: "💼 구인공고",
+    date: "신규 등록",
+    title: "[잡코리아] 이커머스 운영·MD·영업 경력 공채 신규 등록",
+    desc: "연말 채용 시장에 이커머스 운영, MD, 영업 직무 경력 공채가 새로 올라오고 있어요. 관심 직무로 알림을 걸어 두면 편해요.",
+    url: "https://www.jobkorea.co.kr/"
+  },
+  {
+    id: "j-20261203-2",
+    cat: "job",
+    catLabel: "💼 구인공고",
+    date: "12/2 도착",
+    title: "[사람인] 영업·판매·무역 경력공채 모음",
+    desc: "이커머스·MD·영업 경력에 맞는 공채 리스트가 올라와 있어요. 지역과 연봉 조건으로 걸러서 보면 찾기 쉬워요.",
+    url: "https://www.saramin.co.kr/"
+  },
+  {
+    id: "j-20261203-3",
+    cat: "job",
+    catLabel: "💼 구인공고",
+    date: "추천",
+    title: "[원티드] 이커머스·AI 활용 직무 맞춤 추천 받기",
+    desc: "구직 상태를 설정해 두면 매일 아침 맞춤 포지션과 연봉 조건을 함께 추려 받을 수 있어요.",
+    url: "https://www.wanted.co.kr/"
+  },
+  {
+    id: "d-20261203-1",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품",
+    date: "~12/5 마감",
+    title: "지마켓 월첫세일 — 하나카드 스마일페이 최대 7% 즉시할인",
+    desc: "12/1~12/5 행사 상품 최대 7%(최대 15만 원) 즉시할인과 12월 주문서 최대 2,000원 즉시할인이 진행 중이에요.",
+    url: "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60681"
+  },
+  {
+    id: "d-20261203-2",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품",
+    date: "~12/31",
+    title: "삼성카드 12월 LINK PLUS+ — G마켓·옥션·네이버+스토어 6천원 할인",
+    desc: "삼성카드 LINK에서 혜택 연결 후 G마켓·옥션·롯데마트·네이버+스토어 결제 시 최대 6,000원 할인돼요.",
+    url: "https://www.getggulggeok.com/theme/mart"
+  },
+  {
+    id: "d-20261203-3",
+    cat: "deal",
+    catLabel: "🛍️ 할인상품",
+    date: "~12/30",
+    title: "KB국민카드 — 홈플러스 익스프레스 딸기·축산·간편식 즉시할인",
+    desc: "매주 화요일 카테고리별 최대 5,000원 즉시할인(오프라인) 및 행사상품 즉시할인이 적용돼요.",
+    url: "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0023"
+  },
+  {
+    id: "t-20261203-1",
+    cat: "trend",
+    catLabel: "🔥 트렌드·이슈",
+    date: "실검 1위",
+    title: "2027년 825조 원 예산안 국회 본회의 여야 합의 통과",
+    desc: "2년 연속 법정 처리 시한을 지켰으며, 미래대응기금 신설과 민생·아동·소상공인 예산 증액이 핵심이에요.",
+    url: "https://news.sbs.co.kr/news/newsflash.do?pageDate=20261203"
+  },
+  {
+    id: "t-20261203-2",
+    cat: "trend",
+    catLabel: "🔥 트렌드·이슈",
+    date: "검색량 10만+",
+    title: "'오마하의 현인' 워런 버핏 별세 (향년 96세)",
+    desc: "가치투자의 전설 워런 버핏이 우리 돈 약 80조 원을 기부하고 별세하며 전 세계 투자자들의 추모가 이어지고 있어요.",
+    url: "https://dima.tools/trending/"
+  },
+  {
+    id: "t-20261203-3",
+    cat: "trend",
+    catLabel: "🔥 트렌드·이슈",
+    date: "IT·문화 이슈",
+    title: "한지 유네스코 등재 & 삼성SDI 소듐 배터리 수명 18배 향상",
+    desc: "한국 전통 한지가 유네스코에 등재됐고, 삼성SDI는 차세대 무음극 소듐 배터리 수명을 18배 높인 기술을 공개했어요.",
+    url: "https://dima.tools/trending/"
+  }
+];
+
+let activeCat = sessionStorage.getItem("active_cat") || "all";
+
+function isChecked(id) {
+  return localStorage.getItem("chk_" + id) === "1";
+}
+
+function toggleCheck(id) {
+  const next = isChecked(id) ? "0" : "1";
+  localStorage.setItem("chk_" + id, next);
+  render();
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  sessionStorage.setItem("active_cat", activeCat);
+  render();
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function copyLink(url) {
+  const done = () => showToast("링크를 복사했어요");
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(done).catch(() => showToast("링크: " + url));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { showToast("링크: " + url); }
+    document.body.removeChild(ta);
+  }
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  const filtered = activeCat === "all" ? ITEMS : ITEMS.filter(x => x.cat === activeCat);
+  grid.innerHTML = filtered.map(item => {
+    const done = isChecked(item.id);
+    return `
+      <div class="card ${done ? "done" : ""}">
+        <div>
+          <div class="card-top">
+            <span class="badge ${item.cat}">${item.catLabel}</span>
+            <span class="date-tag">${item.date}</span>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-desc">${item.desc}</div>
+        </div>
+        <div class="card-actions">
+          <div class="btn-group">
+            <a class="action-btn" href="${item.url}" target="_blank" rel="noopener">원문 보기</a>
+            <button class="action-btn primary" onclick="copyLink('${item.url}')">링크 복사</button>
+          </div>
+          <button class="check-btn ${done ? "checked" : ""}" onclick="toggleCheck('${item.id}')">
+            ${done ? "✓ 확인함" : "확인"}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === activeCat);
+  });
+  document.querySelectorAll(".hotspot").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === activeCat);
+  });
+  document.getElementById("room-status").textContent = CAT_NAMES[activeCat] || "전체 관심사 보는 중";
+
+  const checkedCount = ITEMS.filter(x => isChecked(x.id)).length;
+  document.getElementById("counter").textContent = `총 ${ITEMS.length}건 · ${checkedCount}건 확인`;
+
+  ["pickle", "welfare", "ai", "job", "deal", "trend"].forEach(cat => {
+    const remain = ITEMS.filter(x => x.cat === cat && !isChecked(x.id)).length;
+    const el = document.getElementById("cnt-" + cat);
+    if (el) el.textContent = remain;
+  });
+}
+
+document.getElementById("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  setCat(btn.dataset.cat);
+});
+
+document.querySelectorAll(".hotspot").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.cat;
+    setCat(activeCat === cat ? "all" : cat);
+  });
+});
+
+document.getElementById("show-all-btn").addEventListener("click", () => setCat("all"));
+
+// 오늘 날짜 표시 (매일 열어도 날짜가 맞도록)
+(function setToday() {
+  const d = new Date();
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  document.getElementById("today").textContent =
+    `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+})();
+
+render();
+
+// 서비스 워커 등록 (오프라인에서도 열리도록)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

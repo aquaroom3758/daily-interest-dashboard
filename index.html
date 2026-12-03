@@ -310,6 +310,26 @@
     text-align: center;
     line-height: 1.6;
   }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+  }
 </style>
 </head>
 <body>
@@ -319,7 +339,10 @@
       <h1>📰 오늘의 관심사 대시보드</h1>
       <div class="subtitle"><span id="today">오늘</span> · 방 안의 물건을 눌러 관심사를 골라 보세요</div>
     </div>
-    <div class="summary-pill" id="counter">총 0건 · 0건 확인</div>
+    <div class="header-actions">
+      <button class="refresh-btn" onclick="forceRefresh()">🔄 새로고침</button>
+      <div class="summary-pill" id="counter">총 0건 · 0건 확인</div>
+    </div>
   </header>
 
   <div class="layout">
@@ -587,6 +610,51 @@ const ITEMS = [
     title: "한지 유네스코 등재 & 삼성SDI 소듐 배터리 수명 18배 향상",
     desc: "한국 전통 한지가 유네스코에 등재됐고, 삼성SDI는 차세대 무음극 소듐 배터리 수명을 18배 높인 기술을 공개했어요.",
     url: "https://dima.tools/trending/"
+  },
+  {
+    id: "t-20261203-4",
+    cat: "trend",
+    catLabel: "🔥 화젯거리·사회",
+    date: "실시간 화제",
+    title: "클로드 채팅창 '본사 폭파' 글에 FBI 공조 → 남양주 경찰 특공대 출동",
+    desc: "답변이 마음에 안 든다며 클로드 채팅창에 협박 글을 남긴 남양주 40대 집에 미국 FBI 공조 요청으로 경찰이 출동해 수색하는 소동이 벌어졌어요.",
+    url: "https://trafficscent.com/reports/2026-12-03"
+  },
+  {
+    id: "t-20261203-5",
+    cat: "trend",
+    catLabel: "🔥 화젯거리·스포츠",
+    date: "실검 상위",
+    title: "프로야구대상 김도영 대상 & 강민호 최고포수 · 박수홍 98억 소송 항소",
+    desc: "마르디 메크르디 프로야구대상에서 김도영이 첫 대상을 받았고, 박수홍은 친형 부부 상대 98억 손배소 1심 패소에 항소했어요.",
+    url: "https://gallayo.com/magazine/2026-12-03"
+  },
+  {
+    id: "t-20261203-6",
+    cat: "trend",
+    catLabel: "🔥 화젯거리·연예",
+    date: "실시간 이슈",
+    title: "양홍원 마포 길거리 몸싸움(화해) & 전도연 亞 최초 뉴욕비평가 여우주연상",
+    desc: "양홍원이 프로듀서 류하이프와 몸싸움으로 경찰이 출동했다가 초고속 화해했고, 배우 전도연은 아시아 최초로 뉴욕비평가협회 여우주연상을 받았어요.",
+    url: "https://gallayo.com/magazine/2026-12-03"
+  },
+  {
+    id: "t-20261203-7",
+    cat: "trend",
+    catLabel: "🔥 화젯거리·문화",
+    date: "12/3 예매율",
+    title: "부산 1호선 중학생 운전실 침입 시도 · '듄: 파트 3' 예매 16만 장 1위",
+    desc: "부산지하철 1호선 운전실에 열쇠로 무단 진입을 시도한 중학생들이 경찰 조사를 받았고, 영화계에선 '듄: 파트 3'가 9일 연속 예매 1위를 달리고 있어요.",
+    url: "https://www.econovill.com/news/articleView.html?idxno=759329"
+  },
+  {
+    id: "t-20261203-8",
+    cat: "trend",
+    catLabel: "🔥 트렌드·셀러주의",
+    date: "12/4 시행",
+    title: "쿠팡, 내일(12/4)부터 미승인 외부 AI 에이전트 접근 금지",
+    desc: "쿠팡이 12/4부터 미승인 외부 AI의 서비스 접근을 차단하고, 통신3사·네이버도 AI 대리전화 응대 제한 방침을 밝혀 셀러·자동화 방식에 영향이 있어요.",
+    url: "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02004086645674912"
   }
 ];
 
@@ -615,6 +683,17 @@ function showToast(msg) {
   t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function forceRefresh() {
+  showToast("최신 내용을 불러오는 중...");
+  if ("caches" in window) {
+    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).finally(() => {
+      location.reload();
+    });
+  } else {
+    location.reload();
+  }
 }
 
 function copyLink(url) {

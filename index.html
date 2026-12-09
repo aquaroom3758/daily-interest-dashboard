@@ -36,6 +36,8 @@
     --tag-pickle-bg: #eaf9ed;
     --tag-insta: #b1338f;
     --tag-insta-bg: #fceef8;
+    --tag-money: #a2740a;
+    --tag-money-bg: #fff4dc;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -60,6 +62,8 @@
       --tag-pickle-bg: #142f1b;
       --tag-insta: #f78ad2;
       --tag-insta-bg: #3a1830;
+      --tag-money: #ffc861;
+      --tag-money-bg: #33260c;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -246,6 +250,7 @@
   .badge.trend { color: var(--tag-trend); background: var(--tag-trend-bg); }
   .badge.pickle { color: var(--tag-pickle); background: var(--tag-pickle-bg); }
   .badge.insta { color: var(--tag-insta); background: var(--tag-insta-bg); }
+  .badge.money { color: var(--tag-money); background: var(--tag-money-bg); }
   .date-tag { font-size: 11px; color: var(--sub); }
   .card-title { font-size: 15.5px; font-weight: 700; line-height: 1.38; margin-top: 8px; }
   .card-desc { font-size: 13px; color: var(--sub); margin-top: 6px; }
@@ -458,6 +463,7 @@
         <button class="hotspot" data-cat="deal" style="left:72%; top:80%;">🛍️ 할인상품 <span class="cnt" id="cnt-deal">8</span></button>
         <button class="hotspot" data-cat="trend" style="left:80%; top:38%">🔥 트렌드 <span class="cnt" id="cnt-trend">13</span></button>
         <button class="hotspot" data-cat="insta" style="left:33%; top:87%">📱 인스타·스레드 <span class="cnt" id="cnt-insta">5</span></button>
+        <button class="hotspot" data-cat="money" style="left:84%; top:62%">💰 돈버는 정보 <span class="cnt" id="cnt-money">6</span></button>
       </div>
       <div class="room-hint">
         <span id="room-status">전체 관심사 보는 중</span>
@@ -475,6 +481,7 @@
         <button class="tab" data-cat="deal">🛍️ 할인상품</button>
         <button class="tab" data-cat="trend">🔥 트렌드·이슈</button>
         <button class="tab" data-cat="insta">📱 인스타·스레드</button>
+        <button class="tab" data-cat="money">💰 돈버는 정보</button>
       </div>
 
       <div class="toolbar">
@@ -505,7 +512,8 @@ const CAT_NAMES = {
   job: "💼 서류가방 · 구인공고 소식",
   deal: "🛍️ 쇼핑백 · 할인상품 소식",
   trend: "📺 뉴스 TV · 트렌드·이슈",
-  insta: "📱 노트 위 · 인스타·스레드 소식"
+  insta: "📱 노트 위 · 인스타·스레드 소식",
+  money: "💰 금고 · 돈버는 정보·커뮤니티"
 };
 
 const ITEMS = [
@@ -1107,6 +1115,61 @@ const ITEMS = [
     "url": "https://www.threads.net/@kanako_lifework.kr",
     "prompt": "한국 도매 강좌 커리큘럼이랑 가격 확인해 줘",
     "deadline": "2026-12-25"
+  },
+  {
+    "id": "money-20261210-0",
+    "cat": "money",
+    "catLabel": "💰 실무 커뮤니티",
+    "date": "상시 운영",
+    "title": "아이보스 — 마케터·1인 셀러가 매일 사례와 대행 의뢰를 나누는 국내 최대 실무 커뮤니티",
+    "desc": "온라인 마케팅 실무자가 네이버 색인·광고 단가·상세페이지 성과 사례를 매일 올리고, AI로 콘텐츠를 만든 후기도 질답 게시판에서 바로 답을 받아요. 대행의뢰·재능요청 게시판에는 기업이 광고·상세페이지·라이브커머스 일감을 예산까지 적어 올리니 외주 단가를 가늠하기 좋아요. 의뢰 글 연락처는 캐시를 내야 열리지만 내가 올린 글에는 문의가 바로 들어와요. 내 상품 페이지를 어디부터 고칠지 아이디어를 얻는 용도로도 충분해요.",
+    "url": "https://www.i-boss.co.kr/"
+  },
+  {
+    "id": "money-20261210-1",
+    "cat": "money",
+    "catLabel": "💰 셀러 장터",
+    "date": "매일 새 글",
+    "title": "셀러오션 — 쇼핑몰 양도·매매 시세와 사입·택배·외주까지 한 번에 보는 셀러 장터",
+    "desc": "매매게시판에 월매출·회원 수·운영 인원까지 적힌 쇼핑몰 양도 글이 매일 올라와 내 몰의 몸값을 가늠할 수 있어요. 사입 Q&A에서는 지역별 사입 대행과 단가 후기가 오가고, 업체 게시판에는 3PL·택배 집하·상세페이지 제작 같은 외주가 붙어요. 공구·라이브 셀러 모집 글도 꾸준히 올라와 판로를 넓히기 좋고, 구인구직에는 상품등록·키워드 작업 같은 단기 일이 올라와요. 거래 전에는 사업자 정보와 정산 조건을 확인하세요.",
+    "url": "https://www.sellerocean.com/"
+  },
+  {
+    "id": "money-20261210-2",
+    "cat": "money",
+    "catLabel": "💰 셀러 Q&A",
+    "date": "매일 새 글",
+    "title": "셀러모임 — 사입·광고·CS·해외판매 실전 Q&A가 매일 쌓이는 판매자 커뮤니티",
+    "desc": "스마트스토어·쿠팡·11번가 셀러가 사입, 광고, CS, 정산을 서로 묻고 답하는 곳으로 하루 수십 건의 새 글이 올라와요. 광고비만 나가고 전환이 0일 때 어디부터 볼지, 찜은 쌓이는데 결제가 안 붙을 때 상세페이지를 어떻게 고쳤는지 같은 실제 점검 순서가 공유돼요. 쇼피·아마존 FBA처럼 해외 판매 글도 따로 모여 있고 카카오톡 단톡방으로 실시간 질문도 주고받아요. 혼자 막히는 부분을 검색해 보면 답이 대개 있어요.",
+    "url": "https://sellermoim.com/"
+  },
+  {
+    "id": "money-20261210-3",
+    "cat": "money",
+    "catLabel": "💰 AI 수익화",
+    "date": "매일 새 글",
+    "title": "지피터스 — AI 툴을 실제 업무에 붙여 본 후기와 자동화 사례가 매일 올라오는 AI 커뮤니티",
+    "desc": "GPT·클로드·제미나이 새 모델 소식과 함께 그 모델을 하루나 한 달 써 보고 남긴 후기가 매일 올라와요. 바이브 코딩으로 주간 보고를 자동으로 만드는 법, 이미지 일부만 떼어 고치는 법처럼 바로 따라 할 수 있는 활용법이 사례 중심으로 정리되고 실패담까지 공개돼요. 온·오프라인 스터디와 기업 교육으로 이어지는 회원이 많아 혼자 익히기 어려운 자동화를 같이 배울 수 있어요. 상세페이지·콘텐츠 자동화 아이디어를 얻기 좋아요.",
+    "url": "https://www.gpters.org/"
+  },
+  {
+    "id": "money-20261210-4",
+    "cat": "money",
+    "catLabel": "💰 외주 수익",
+    "date": "상시 모집",
+    "title": "크몽·숨고 — 스마트스토어 입점·상품등록 대행과 상세페이지 제작을 외주 상품으로 파는 곳",
+    "desc": "쇼핑몰을 직접 운영해 본 경력이 있으면 그 경험을 서비스로 팔 수 있어요. 크몽은 상품등록 대행, 상세페이지 제작, 이커머스 운영 자문처럼 결과물이 분명한 일을 상품으로 등록해 팔고, 숨고는 요청을 받아 견적을 보내는 방식이라 두 곳을 함께 두면 문의가 이어져요. 처음에는 낮은 단가로 리뷰를 쌓고 매출이 오른 사례를 포트폴리오로 붙이면 단가를 올리기 쉬워요. 작업 범위와 수정 횟수를 미리 정해 두면 분쟁이 줄어요.",
+    "url": "https://kmong.com/"
+  },
+  {
+    "id": "money-20261210-5",
+    "cat": "money",
+    "catLabel": "💰 지원사업",
+    "date": "12/18 18시 마감",
+    "title": "판판대로·기업마당 — 단독딜 노출부터 상세페이지 지원까지 정부 지원사업 공고 포털",
+    "desc": "판판대로는 소상공인 온라인쇼핑몰 판매지원처럼 쇼핑몰 단독딜·기획전 구좌에 상품을 노출해 주는 사업을 접수하는 곳이에요. 지금도 12/18 18시까지 추가모집 중이라 입점과 상품 등록을 마친 소상공인이면 지원할 수 있고, 희망 쇼핑몰과 1대1로 매칭해 줘요. 기업마당에서는 상세페이지 제작·온라인 광고·바우처 지원 공고를 업종과 지역으로 걸러 매일 확인할 수 있어요. 예산이 차면 조기 마감되니 마감일보다 서류 준비일을 먼저 잡으세요.",
+    "url": "https://fanfandaero.kr/portal/v2/preSprtBizPbanc.do",
+    "deadline": "2026-12-18"
   }
 ];
 
@@ -1338,7 +1401,7 @@ function render() {
   document.getElementById("fav-filter-btn").classList.toggle("active", favOnly);
   document.getElementById("dday-filter-btn").classList.toggle("active", ddayOnly);
 
-  ["pickle", "welfare", "ai", "job", "deal", "trend", "insta"].forEach(cat => {
+  ["pickle", "welfare", "ai", "job", "deal", "trend", "insta", "money"].forEach(cat => {
     const remain = ITEMS.filter(x => x.cat === cat && !isChecked(x.id)).length;
     const el = document.getElementById("cnt-" + cat);
     if (el) el.textContent = remain;

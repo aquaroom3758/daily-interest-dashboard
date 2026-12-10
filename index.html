@@ -1267,7 +1267,7 @@ function restoredItems() {
     .map(id => Object.assign({}, snaps[id], { _restored: true }));
 }
 function allItems() {
-  return ITEMS.concat(restoredItems());
+  try { return ITEMS.concat(restoredItems()); } catch (e) { return ITEMS.slice(); }
 }
 
 function toggleFav(id) {
